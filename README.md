@@ -60,6 +60,35 @@ All eight found a wire for every connection the rules need, and kept no wrong on
 - **It is not age.** With room for both worlds, or with a shorter memory, cortices moved at 12 nights had half the new wires in 3 to 4 nights, like newborns.
 - **Retraining did not replace wiring.** Without new wires, a cortex that already knew the skill stayed at guessing.
 
+## Koti: coming home (21 December 2026)
+
+Where is a childhood kept? Twelve lives grew up 12 nights in world A and lived 12 nights in world B: six with room for every wire, six with 48 wires and 6 nights of memory. Each was then copied into the arms below, given one change, and sent home to A (or on to a third world C) for 8 nights. Day 1 is the first day home, before any night. Predictions are in [KOTI_PREDICTIONS.md](KOTI_PREDICTIONS.md), written before the run.
+
+![Koti](koti.png)
+
+| change made before going home | right on day 1 | day 3 | first day at 90% (six lives) |
+|---|---:|---:|---|
+| nothing | 95% | 94% | 1 1 1 1 1 1 |
+| childhood trials deleted | 95% | 94% | 1 1 1 1 1 1 |
+| contexts forgotten | 20% | 94% | 2 3 2 3 2 2 |
+| column weights back to the newborn's | 20% | 78% | 4 3 3 4 – 3 |
+| A's wires cut | 20% | 57% | 4 4 4 4 4 5 |
+| wires, childhood trials and contexts all gone | 19% | 34% | 5 4 5 5 4 5 |
+| not home: third world C | 20% | 26% | 5 5 5 6 6 5 |
+| forgetful life, home | 20% | 20% | 5 6 5 5 5 5 |
+| forgetful life, third world | 21% | 21% | 5 5 6 6 6 5 |
+
+(– : not within 8 days; that life ended at 69%.)
+
+- **The childhood is in the wires and the contexts, not in the stored trials.** Deleting every trial of childhood changed nothing: the first day home was already at 95%, and that day's trials were enough to keep A's wires from being pruned.
+- **Contexts are cheap to rebuild.** Without them, no wire opens and it guesses on day 1, but one night of sorting the existing wires brings it back.
+- **The skill and the wiring are separate, both ways.** After moving (above), wires were missing and the skill was intact. Here, with newborn column weights, every wire is in place and the cortex still answers at chance. It loses 8 of A's 48 wires on the first night, because with no skill they save nothing, and regrows them. It is the only arm still below the others after 8 days (85–90%): the arithmetic is slower to relearn than wires.
+- **Old trials help regrow wires.** With A's wires cut but its trials kept, 90% came in 4 days, against 5–6 for a new world.
+- **Forgotten is forgotten.** The forgetful life had pruned A and forgotten its trials. Going home was exactly as slow as going somewhere new. No hidden saving was left in the column weights.
+- The bare arm (only weights and B's wires left) was a day faster than "third world C". That is not a saving: the forgetful pair shows none. More likely the ample life going to C is slowed by its 96 old wires and 6–9 contexts, which the bare arm had shed. I did not run "bare, then C" to check this.
+
+Prediction scorecard: right on the full, trial-deletion, wires-cut, forgetful and third-world arms. Contexts did matter more than predicted: guessing on day 1, not a dip. Newborn weights were not the slowest to start, but they were the slowest to finish. The bare arm was predicted to match C, and it was faster, for the reason above.
+
 ## Limits
 
 - The window follows from a pruning rule I chose, "keep the wires with the most lifetime value". No age or clock is in the code, but this rule is.
@@ -84,7 +113,13 @@ python3.13 raise_all.py 12 8 self none told
 python3.13 move.py 12 12 6 small ample forgetful sealed
 python3.13 summary.py
 python3.13 figure.py
+python3.13 koti.py grow 6
+python3.13 koti.py home 8 6
+python3.13 koti_summary.py
+python3.13 koti_figure.py
 ```
+
+Koti saves the grown lives (about 100 MB, not in git) to `runs_koti_grown/` and branches every arm from them. Growing takes about 15 minutes on an RTX 3060, and the 54 lives at home about 40.
 
 `summary.py` prints the numbers above from the saved lives in `runs/`. The eight lives take about nine minutes on an RTX 3060, and all the moves about an hour.
 
